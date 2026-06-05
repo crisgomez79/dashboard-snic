@@ -1,0 +1,37 @@
+# Render Blueprint — despliega los DOS dashboards como dos servicios web.
+# (Railway/Fly.io usan archivos distintos pero la idea es la misma: 1 servicio
+#  por app, con el mismo build y start command.)
+#
+# Pasos: subir el repo a GitHub -> en Render "New + > Blueprint" -> apuntar al repo.
+# Render lee este archivo y crea los dos servicios.
+#
+# IMPORTANTE sobre MEMORIA: cada worker carga TODO el dataset en RAM. El
+# departamental son ~544k filas. Por eso usamos `--workers 1 --threads 4`
+# (un solo proceso, los hilos comparten memoria). Subir workers MULTIPLICA la
+# RAM y puede tumbar el free tier (512 MB). Si igual falta RAM en el
+# departamental, pasar a un plan con más memoria u optimizar dtypes del DataFrame.
+
+services:
+  - type: web
+    name: snic-provincial
+    runtime: python
+    plan: free
+    buildCommand: pip install -r requirements.txt
+    startCommand: gunicorn app:server --workers 1 --threads 4 --bind 0.0.0.0:$PORT
+    envVars:
+      - key: DASH_DEBUG
+        value: "false"
+      # URL pública del OTRO servicio (el departamental). Ajustar al dominio real
+      # que te asigne Render una vez creado el servicio departamental.
+      - key: DASHBOARD_DEPTOS_URL
+        value: https://snic-departamental.onrender.com
+
+  - type: web
+    name: snic-departamental
+    runtime: python
+    plan: free
+    buildCommand: pip install -r requirements.txt
+    startCommand: gunicorn app_departamentos:server --workers 1 --threads 4 --bind 0.0.0.0:$PORT
+    envVars:
+      - key: DASH_DEBUG
+        value: "false"

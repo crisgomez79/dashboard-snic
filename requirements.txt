@@ -1,0 +1,21 @@
+# Dashboard SNIC - Dependencias
+# Instalar: pip install -r requirements.txt
+
+# Datos
+pandas==3.0.1
+numpy==2.4.2
+openpyxl==3.1.5
+
+# Dash
+dash==4.0.0
+dash-bootstrap-components==2.0.4
+plotly==6.5.2
+
+# Exportación Excel
+xlsxwriter==3.2.9
+
+# Servidores de PRODUCCIÓN (no usar app.run() de desarrollo para deploy)
+# - waitress: cross-platform. Es el que se usa en Windows / servidor interno.
+# - gunicorn: solo Linux (la nube). El marcador evita que falle el install en Windows.
+waitress==3.0.2
+gunicorn==23.0.0 ; sys_platform != "win32"

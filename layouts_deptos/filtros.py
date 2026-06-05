@@ -1,0 +1,177 @@
+"""Seccion de filtros del dashboard departamental."""
+
+import dash_bootstrap_components as dbc
+from dash import html, dcc
+
+from config_deptos import DEFAULTS, CATEGORIAS_DELITOS
+
+
+def crear_filtros_deptos(anios_disponibles, delitos_disponibles, provincias_disponibles,
+                         codigos_delitos=None):
+    """Crea la seccion de filtros del dashboard departamental."""
+    anio_min = min(anios_disponibles) if anios_disponibles else 2000
+    anio_max = max(anios_disponibles) if anios_disponibles else 2024
+    categorias = ["Todas"] + list(CATEGORIAS_DELITOS.keys())
+
+    return dbc.Card(
+        dbc.CardBody(
+            [
+                html.H5("Filtros", className="filtros-titulo mb-3"),
+                dbc.Row(
+                    [
+                        # Provincia
+                        dbc.Col(
+                            [
+                                html.Label("Provincia", className="filtro-label"),
+                                dcc.Dropdown(
+                                    id="dep-filtro-provincia",
+                                    options=[{"label": p, "value": p}
+                                             for p in provincias_disponibles],
+                                    value=DEFAULTS["provincia"],
+                                    clearable=False,
+                                    className="filtro-dropdown",
+                                ),
+                            ],
+                            xs=12, sm=6, md=3, lg=2,
+                            className="mb-2",
+                        ),
+                        # Departamento (seleccion multiple)
+                        dbc.Col(
+                            [
+                                html.Label("Departamento", className="filtro-label"),
+                                dcc.Dropdown(
+                                    id="dep-filtro-departamento",
+                                    options=[],
+                                    value=[],
+                                    multi=True,
+                                    placeholder="Todos los departamentos...",
+                                    className="filtro-dropdown",
+                                ),
+                            ],
+                            xs=12, sm=6, md=3, lg=3,
+                            className="mb-2",
+                        ),
+                        # Metrica
+                        dbc.Col(
+                            [
+                                html.Label("Metrica", className="filtro-label"),
+                                dbc.RadioItems(
+                                    id="dep-filtro-metrica",
+                                    options=[
+                                        {"label": "Hechos", "value": "hechos"},
+                                        {"label": "Victimas", "value": "victimas"},
+                                    ],
+                                    value=DEFAULTS["metrica"],
+                                    inline=True,
+                                    className="filtro-radio",
+                                ),
+                            ],
+                            xs=12, sm=6, md=3, lg=2,
+                            className="mb-2",
+                        ),
+                        # Valor
+                        dbc.Col(
+                            [
+                                html.Label("Valor", className="filtro-label"),
+                                dbc.RadioItems(
+                                    id="dep-filtro-valor",
+                                    options=[
+                                        {"label": "Tasa (c/100k)", "value": "tasa"},
+                                        {"label": "Cantidad", "value": "cantidad"},
+                                    ],
+                                    value=DEFAULTS["valor"],
+                                    inline=True,
+                                    className="filtro-radio",
+                                ),
+                            ],
+                            xs=12, sm=6, md=3, lg=2,
+                            className="mb-2",
+                        ),
+                    ],
+                    className="mb-2",
+                ),
+                dbc.Row(
+                    [
+                        # Categoria
+                        dbc.Col(
+                            [
+                                html.Label("Categoria", className="filtro-label"),
+                                dcc.Dropdown(
+                                    id="dep-filtro-categoria",
+                                    options=[{"label": c, "value": c} for c in categorias],
+                                    value=DEFAULTS["categoria"],
+                                    clearable=False,
+                                    className="filtro-dropdown",
+                                ),
+                            ],
+                            xs=12, sm=6, md=3, lg=2,
+                            className="mb-2",
+                        ),
+                        # Delito
+                        dbc.Col(
+                            [
+                                html.Label("Delito", className="filtro-label"),
+                                dcc.Dropdown(
+                                    id="dep-filtro-delito",
+                                    options=_opciones_delitos(delitos_disponibles, codigos_delitos),
+                                    value=DEFAULTS["delito"],
+                                    clearable=False,
+                                    className="filtro-dropdown",
+                                ),
+                            ],
+                            xs=12, sm=6, md=3, lg=2,
+                            className="mb-2",
+                        ),
+                        # Anio desde
+                        dbc.Col(
+                            [
+                                html.Label("Desde", className="filtro-label"),
+                                dcc.Dropdown(
+                                    id="dep-filtro-anio-inicio",
+                                    options=[{"label": str(a), "value": a}
+                                             for a in anios_disponibles],
+                                    value=DEFAULTS["anio_inicio"],
+                                    clearable=False,
+                                    className="filtro-dropdown",
+                                ),
+                            ],
+                            xs=6, sm=3, md=2, lg=1,
+                            className="mb-2",
+                        ),
+                        # Anio hasta
+                        dbc.Col(
+                            [
+                                html.Label("Hasta", className="filtro-label"),
+                                dcc.Dropdown(
+                                    id="dep-filtro-anio-fin",
+                                    options=[{"label": str(a), "value": a}
+                                             for a in anios_disponibles],
+                                    value=anio_max,
+                                    clearable=False,
+                                    className="filtro-dropdown",
+                                ),
+                            ],
+                            xs=6, sm=3, md=2, lg=1,
+                            className="mb-2",
+                        ),
+                    ],
+                ),
+            ],
+        ),
+        className="filtros-card mb-3",
+    )
+
+
+def _opciones_delitos(delitos, codigos=None):
+    """Genera opciones de dropdown para delitos, con codigo y marcando los sin victimas."""
+    from config import tiene_victimas
+    if codigos is None:
+        codigos = {}
+    opciones = [{"label": "Todos", "value": "Todos"}]
+    for d in delitos:
+        cod = codigos.get(d, "")
+        prefijo = f"{cod} - " if cod else ""
+        sufijo = "" if tiene_victimas(d) else " (sin victimas)"
+        label = f"{prefijo}{d}{sufijo}"
+        opciones.append({"label": label, "value": d})
+    return opciones

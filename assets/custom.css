@@ -1,0 +1,290 @@
+/* ============================================================
+   Dashboard SNIC - Estilos personalizados
+   Observatorio de Estadísticas Criminales - Mendoza
+   ============================================================ */
+
+/* --- Tipografías institucionales OPSC (REM titulos + Roboto cuerpo) --- */
+/* Los .ttf deben estar en assets/fonts/ (Dash solo sirve la carpeta assets/) */
+@font-face {
+    font-family: 'REM';
+    src: url('fonts/REM-Regular.ttf') format('truetype');
+    font-weight: 400; font-style: normal; font-display: swap;
+}
+@font-face {
+    font-family: 'REM';
+    src: url('fonts/REM-Bold.ttf') format('truetype');
+    font-weight: 700; font-style: normal; font-display: swap;
+}
+@font-face {
+    font-family: 'Roboto';
+    src: url('fonts/Roboto-Regular.ttf') format('truetype');
+    font-weight: 400; font-style: normal; font-display: swap;
+}
+@font-face {
+    font-family: 'Roboto';
+    src: url('fonts/Roboto-Bold.ttf') format('truetype');
+    font-weight: 700; font-style: normal; font-display: swap;
+}
+@font-face {
+    font-family: 'Roboto';
+    src: url('fonts/Roboto-Italic.ttf') format('truetype');
+    font-weight: 400; font-style: italic; font-display: swap;
+}
+
+/* --- Variables de color institucional (Manual de Identidad OPSC) --- */
+:root {
+    --color-primario: #000F9F;     /* Deep Ultramarine Blue */
+    --color-secundario: #0A2DB8;   /* Azul intermedio (degrade del header) */
+    --color-acento: #3CB4E5;       /* Vivid Sky Blue */
+    --color-arena: #D5BA8C;        /* Sand Beige (acento institucional) */
+    --color-mendoza: #000F9F;
+    --color-fondo: #F0F2F5;
+    --color-texto: #2C3E50;
+    --color-texto-claro: #7F8C8D;
+    --color-borde: #DEE2E6;
+    --color-exito: #27AE60;
+    --color-advertencia: #F39C12;
+    --color-peligro: #E74C3C;
+
+    /* Familias tipograficas */
+    --fuente-titulo: 'REM', 'Segoe UI', Tahoma, sans-serif;
+    --fuente-cuerpo: 'Roboto', 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+/* --- General --- */
+body {
+    background-color: var(--color-fondo);
+    font-family: var(--fuente-cuerpo);
+    color: var(--color-texto);
+}
+
+.dashboard-container {
+    padding: 0;
+    max-width: 100%;
+}
+
+/* --- Header --- */
+.header-navbar {
+    background: linear-gradient(135deg, var(--color-primario) 0%, var(--color-secundario) 100%) !important;
+    padding: 15px 20px;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.15);
+}
+
+.header-titulo {
+    font-family: var(--fuente-titulo);
+    font-size: 1.6rem;
+    font-weight: 700;
+    color: white;
+    letter-spacing: 0.5px;
+}
+
+.header-subtitulo {
+    font-size: 0.9rem;
+    color: rgba(255, 255, 255, 0.85);
+    font-weight: 400;
+}
+
+.header-descripcion {
+    font-size: 0.85rem;
+    color: rgba(255, 255, 255, 0.9);
+}
+
+.header-fecha {
+    color: rgba(255, 255, 255, 0.7);
+    font-size: 0.75rem;
+}
+
+/* --- Filtros --- */
+.filtros-card {
+    border: none;
+    box-shadow: 0 1px 6px rgba(0, 0, 0, 0.08);
+    border-radius: 8px;
+}
+
+.filtros-titulo {
+    font-family: var(--fuente-titulo);
+    color: var(--color-primario);
+    font-weight: 600;
+    font-size: 1rem;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    border-bottom: 2px solid var(--color-acento);
+    padding-bottom: 8px;
+}
+
+.filtro-label {
+    font-size: 0.8rem;
+    font-weight: 600;
+    color: var(--color-texto-claro);
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    margin-bottom: 4px;
+    display: block;
+}
+
+.filtro-radio .form-check-input:checked {
+    background-color: var(--color-primario);
+    border-color: var(--color-primario);
+}
+
+.filtro-dropdown .Select-control {
+    border-radius: 4px;
+}
+
+/* --- KPIs --- */
+.kpi-card {
+    border: none;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+    border-radius: 8px;
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+    position: relative;
+    overflow: hidden;
+}
+
+.kpi-card:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.12);
+}
+
+.kpi-body {
+    padding: 20px 15px;
+}
+
+.kpi-titulo {
+    color: var(--color-texto-claro);
+    font-size: 0.7rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 1.5px;
+    margin-bottom: 8px;
+}
+
+.kpi-valor {
+    font-family: var(--fuente-titulo);
+    color: var(--color-texto);
+    font-size: 1.8rem;
+    font-weight: 700;
+    margin-bottom: 4px;
+}
+
+.kpi-variacion {
+    font-size: 0.8rem;
+    color: var(--color-texto-claro);
+    margin-bottom: 0;
+}
+
+/* Semáforo KPI */
+.kpi-semaforo {
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 4px;
+    background-color: var(--color-borde);
+}
+
+.semaforo-verde {
+    background-color: var(--color-exito) !important;
+}
+
+.semaforo-amarillo {
+    background-color: var(--color-advertencia) !important;
+}
+
+.semaforo-rojo {
+    background-color: var(--color-peligro) !important;
+}
+
+/* --- Gráficos --- */
+.grafico-card {
+    border: none;
+    box-shadow: 0 1px 6px rgba(0, 0, 0, 0.08);
+    border-radius: 8px;
+}
+
+.grafico-titulo {
+    font-family: var(--fuente-titulo);
+    color: var(--color-primario);
+    font-size: 0.95rem;
+    font-weight: 600;
+    border-bottom: 2px solid var(--color-acento);
+    padding-bottom: 8px;
+    margin-bottom: 15px;
+}
+
+/* --- Tabla --- */
+.dash-table-container {
+    border-radius: 8px;
+    overflow: hidden;
+}
+
+.dash-header {
+    font-size: 0.8rem !important;
+}
+
+/* --- Botones --- */
+.btn-success {
+    background-color: var(--color-exito);
+    border-color: var(--color-exito);
+}
+
+.btn-success:hover {
+    background-color: #219A52;
+    border-color: #219A52;
+}
+
+/* --- Footer --- */
+footer hr {
+    border-color: var(--color-borde);
+}
+
+footer p {
+    font-size: 0.8rem;
+}
+
+/* --- Responsive --- */
+@media (max-width: 768px) {
+    .header-titulo {
+        font-size: 1.2rem;
+    }
+
+    .header-subtitulo {
+        font-size: 0.75rem;
+    }
+
+    .kpi-valor {
+        font-size: 1.4rem;
+    }
+
+    .header-descripcion {
+        display: none;
+    }
+}
+
+/* --- Scrollbar personalizado --- */
+::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+}
+
+::-webkit-scrollbar-track {
+    background: var(--color-fondo);
+}
+
+::-webkit-scrollbar-thumb {
+    background: var(--color-borde);
+    border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+    background: var(--color-texto-claro);
+}
+
+/* --- Dropdown Dash custom --- */
+.Select-menu-outer {
+    z-index: 999 !important;
+}
+
+.dash-table-container .row {
+    margin: 0;
+}
