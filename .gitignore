@@ -33,6 +33,12 @@ desktop.ini
 /check2.py
 /check_geojson.py
 /inspeccionar_excels.py
+/diagnostico_mapa.py
+
+# Carpetas basura de comandos mal tipeados (rutas con barras comidas)
+/C/
+/.sixth/
+/CUsersmgomezDocumentsdashboard_sniclayouts_deptos/
 
 # =============================================================================
 # IMPORTANTE: la carpeta data/ con los Excel del SNIC SÍ se versiona y se
