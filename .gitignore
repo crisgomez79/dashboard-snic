@@ -22,9 +22,17 @@ desktop.ini
 # Logs
 *.log
 
-# Capturas sueltas en la raíz (las que se pegaron para consultar)
+# Capturas/screenshots sueltos en la raíz (pegados para consultar)
 /imagen.png
 /image.png
+/image-*.png
+
+# Archivos scratch de inspección de datos (no van al repo público)
+/inspeccion_resultado.txt
+/analyze_excel.py
+/check2.py
+/check_geojson.py
+/inspeccionar_excels.py
 
 # =============================================================================
 # IMPORTANTE: la carpeta data/ con los Excel del SNIC SÍ se versiona y se
