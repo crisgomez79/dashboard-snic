@@ -457,7 +457,7 @@ Cuando se ejecuta `python app.py`, el dashboard se levanta como un servidor web 
 1. Abrir una terminal y ejecutar: `ipconfig`
 2. Buscar la linea **Direccion IPv4** (ej: `192.168.1.50`)
 3. Ejecutar el dashboard: `python app.py`
-4. Compartir la direccion: `http://[TU-IP]:8050`
+4. Compartir la direccion: [`http://[TU-IP]:8050` ](http://10.100.3.70:8050) departamentos [`http://[TU-IP]:8051` ](http://10.100.3.70:8051)
 
 **Limitaciones:**
 - La PC debe estar encendida y `python app.py` corriendo
